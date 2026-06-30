@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 첫번째 아이디어</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for visual depth -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Beautiful Floating Moon -->
+    <div class="moon-container">
+        <svg viewBox="0 0 120 120" class="moon-svg" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70,25 C45.1,25 25,45.1 25,70 C25,94.9 45.1,115 70,115 C79.4,115 88.1,112.1 95.3,107.1 C73.5,103.2 56.6,84.1 56.6,61 C56.6,42.4 68.4,26.6 85.3,21.1 C80.6,23.6 75.5,25 70,25 Z" fill="hsl(46, 100%, 93%)"/>
+        </svg>
+        <div class="moon-glow"></div>
+    </div>
+
+    <main class="container">
+        <section class="glass-card" id="idea-card">
+            <div class="card-glow"></div>
+            <div class="card-content">
+                <span class="badge" id="idea-badge">IDEA #01</span>
+                <h1 class="main-title" id="idea-title">내 첫번째 아이디어</h1>
+                <p class="subtitle" id="idea-subtitle">모든 위대한 여정은 마음속 작은 불꽃 하나에서 시작됩니다.</p>
+                <button class="detail-btn" id="detail-btn">자세히 보기</button>
+                <div class="card-footer">
+                    <span class="accent-line"></span>
+                    <p class="author-tag">Created with Inspiration</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 My First Idea. Crafted for Innovation.</p>
+    </footer>
+
+    <script>
+        const card = document.getElementById('idea-card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mouse-x', `${x}%`);
+            card.style.setProperty('--mouse-y', `${y}%`);
+        });
+    </script>
+</body>
+</html>
