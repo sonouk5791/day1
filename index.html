@@ -34,7 +34,7 @@
                 <span class="badge" id="idea-badge">IDEA #01</span>
                 <h1 class="main-title" id="idea-title">오늘도 힘내세요!</h1>
                 <p class="subtitle" id="idea-subtitle">모든 위대한 여정은 마음속 작은 불꽃 하나에서 시작됩니다.</p>
-                <button class="detail-btn" id="detail-btn">자세히 보기</button>
+                <button class="detail-btn" id="next-btn">다은 문장 보기</button>
                 <div class="card-footer">
                     <span class="accent-line"></span>
                     <p class="author-tag">Created with Inspiration</p>
@@ -55,6 +55,86 @@
             const y = ((e.clientY - rect.top) / rect.height) * 100;
             card.style.setProperty('--mouse-x', `${x}%`);
             card.style.setProperty('--mouse-y', `${y}%`);
+        });
+
+        // Sentences and Button Color Transitions
+        const titleEl = document.getElementById('idea-title');
+        const nextBtn = document.getElementById('next-btn');
+
+        const sentences = [
+            "오늘도 힘내세요!",
+            "이대로 계속 가봅시다",
+            "오늘도 해냈어요!",
+            "조금씩 나아지고 있어요"
+        ];
+
+        const buttonColors = [
+            {
+                // Light Yellow (연노랑)
+                start: 'hsl(54, 95%, 82%)',
+                end: 'hsl(47, 95%, 72%)',
+                shadow: 'rgba(250, 204, 21, 0.2)',
+                shadowHover: 'rgba(250, 204, 21, 0.4)',
+                text: '#0f172a'
+            },
+            {
+                // Beige (베이지)
+                start: 'hsl(34, 45%, 88%)',
+                end: 'hsl(30, 40%, 78%)',
+                shadow: 'rgba(217, 119, 6, 0.15)',
+                shadowHover: 'rgba(217, 119, 6, 0.3)',
+                text: '#0f172a'
+            },
+            {
+                // Light Purple (연보라)
+                start: 'hsl(268, 80%, 88%)',
+                end: 'hsl(250, 70%, 78%)',
+                shadow: 'rgba(168, 85, 247, 0.2)',
+                shadowHover: 'rgba(168, 85, 247, 0.4)',
+                text: '#0f172a'
+            },
+            {
+                // Light Pink (연분홍)
+                start: 'hsl(340, 80%, 88%)',
+                end: 'hsl(325, 75%, 78%)',
+                shadow: 'rgba(236, 72, 153, 0.2)',
+                shadowHover: 'rgba(236, 72, 153, 0.4)',
+                text: '#0f172a'
+            }
+        ];
+
+        let currentIndex = 0;
+
+        // Function to apply button styles dynamically
+        function updateButtonStyles(index) {
+            const colors = buttonColors[index];
+            nextBtn.style.setProperty('--btn-grad-start', colors.start);
+            nextBtn.style.setProperty('--btn-grad-end', colors.end);
+            nextBtn.style.setProperty('--btn-shadow', colors.shadow);
+            nextBtn.style.setProperty('--btn-shadow-hover', colors.shadowHover);
+            nextBtn.style.setProperty('--btn-text', colors.text);
+        }
+
+        // Initialize button styles
+        updateButtonStyles(0);
+
+        nextBtn.addEventListener('click', () => {
+            // Smooth text transition
+            titleEl.classList.add('fade-out');
+
+            setTimeout(() => {
+                // Update index
+                currentIndex = (currentIndex + 1) % sentences.length;
+
+                // Update text
+                titleEl.textContent = sentences[currentIndex];
+
+                // Update button colors
+                updateButtonStyles(currentIndex);
+
+                // Fade in
+                titleEl.classList.remove('fade-out');
+            }, 300);
         });
     </script>
 </body>
